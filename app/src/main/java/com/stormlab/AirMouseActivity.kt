@@ -27,6 +27,7 @@ import java.util.UUID
  */
 class AirMouseActivity : Activity() {
     private lateinit var output: TextView
+    private lateinit var deviceList: LinearLayout
     private var gatt: BluetoothGatt? = null
     private val found = linkedMapOf<String, BluetoothDevice>()
     private val bluetoothManager by lazy { getSystemService(BLUETOOTH_SERVICE) as BluetoothManager }
@@ -64,7 +65,13 @@ class AirMouseActivity : Activity() {
             setTextIsSelectable(true)
             setPadding(0, 14, 0, 14)
         }
-        val scroll = ScrollView(this).apply { addView(output) }
+        deviceList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val scrollContent = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(output)
+            addView(deviceList)
+        }
+        val scroll = ScrollView(this).apply { addView(scrollContent) }
         root.addView(scroll, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
         ))
@@ -122,7 +129,7 @@ class AirMouseActivity : Activity() {
                         connect(device, name.ifBlank { address })
                     }
                 }
-                (output.parent as? ViewGroup)?.addView(button)
+                deviceList.addView(button)
                 output.append("\nFound: ${name.ifBlank { "Unnamed BLE device" }} — ${address}")
             }
         }
