@@ -3,6 +3,9 @@ name: Build StormLab APK
 on:
   workflow_dispatch:
   push:
+    branches: [ "main", "feature/air-mouse-compatibility" ]
+
+  pull_request:
     branches: [ "main" ]
 
 jobs:
